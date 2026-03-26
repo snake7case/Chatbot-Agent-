@@ -29,5 +29,11 @@ class Memory:
             *[message.copy() for message in self.history],
         ]
 
+    def recent(self, limit: int) -> list[dict[str, str]]:
+        if limit < 1:
+            return []
+
+        return [message.copy() for message in self.history[-limit:]]
+
     def clear(self) -> None:
-        self.history = []
+        self.history.clear()

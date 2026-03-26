@@ -4,8 +4,8 @@ from agent.agent import Agent
 def main() -> None:
     agent = Agent()
 
-    print("Enterprise chatbot ready")
-    print("Type 'exit' to quit, 'reset' to clear conversation history.\n")
+    print("Enterprise chatbot ready.")
+    print("Type 'help' to see commands. Type 'exit' to quit.\n")
 
     while True:
         try:
@@ -16,11 +16,6 @@ def main() -> None:
 
         if user.lower() == "exit":
             break
-
-        if user.lower() == "reset":
-            agent.reset()
-            print("Memory reset")
-            continue
 
         response = agent.ask(user)
         print("Agent:", response)

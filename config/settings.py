@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / ".env"
+_ENV_LOADED = False
 
 
 @dataclass(frozen=True)
@@ -15,7 +16,12 @@ class Settings:
 
 
 def _load_env_file() -> None:
+    global _ENV_LOADED
+    if _ENV_LOADED:
+        return
+
     if not ENV_FILE.exists():
+        _ENV_LOADED = True
         return
 
     for raw_line in ENV_FILE.read_text(encoding="utf-8").splitlines():
@@ -28,6 +34,8 @@ def _load_env_file() -> None:
         clean_value = value.strip().strip("'").strip('"')
         if clean_key:
             os.environ.setdefault(clean_key, clean_value)
+
+    _ENV_LOADED = True
 
 
 _load_env_file()
